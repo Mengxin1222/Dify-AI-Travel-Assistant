@@ -1,0 +1,2940 @@
+app:
+  description: ''
+  icon: checkered_flag
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 智能旅行助手
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables:
+  - description: ''
+    id: 0be04d00-ac09-4b3c-9666-0bf1ceaf3d78
+    name: isReportCreated
+    selector:
+    - conversation
+    - isReportCreated
+    value: false
+    value_type: boolean
+  - description: ''
+    id: 181ae27e-11a4-4f15-811b-27d4b9bcac50
+    name: preference
+    selector:
+    - conversation
+    - preference
+    value: ''
+    value_type: string
+  - description: ''
+    id: d1bedfb1-1ecf-4d18-9104-e98b2f235a55
+    name: travel_days
+    selector:
+    - conversation
+    - travel_days
+    value: 0
+    value_type: integer
+  - description: ''
+    id: 53365a4c-d3e5-4a35-a40c-8a0c7bc65474
+    name: end_date
+    selector:
+    - conversation
+    - end_date
+    value: ''
+    value_type: string
+  - description: ''
+    id: 025f95fe-db78-429e-8bd3-376b5af46715
+    name: start_date
+    selector:
+    - conversation
+    - start_date
+    value: ''
+    value_type: string
+  - description: ''
+    id: 66d80506-ebc0-4a30-830b-24318ddd52b8
+    name: end_city
+    selector:
+    - conversation
+    - end_city
+    value: ''
+    value_type: string
+  - description: ''
+    id: aed10cc5-0d96-4221-893f-e17d4b824029
+    name: start_city
+    selector:
+    - conversation
+    - start_city
+    value: ''
+    value_type: string
+  - description: 是否提交
+    id: 36fc382f-5f61-42bc-ae78-4b55f37235c1
+    name: is_submit
+    selector:
+    - conversation
+    - is_submit
+    value: false
+    value_type: boolean
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 我是你的专属智能旅游规划助理，填写下方表单，即刻为你定制专属出行方案
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 填写信息
+    - 修改信息
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1782454426792-source-1782462090255-target
+      selected: false
+      source: '1782454426792'
+      sourceHandle: source
+      target: '1782462090255'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1782462090255-true-1782455322355-target
+      selected: false
+      source: '1782462090255'
+      sourceHandle: 'true'
+      target: '1782455322355'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 1782455322355-source-answer-target
+      selected: false
+      source: '1782455322355'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1782462705938-source-1782463766652-target
+      source: '1782462705938'
+      sourceHandle: source
+      target: '1782463766652'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1782462090255-false-1782466465623-target
+      source: '1782462090255'
+      sourceHandle: 'false'
+      target: '1782466465623'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1782466465623-true-1782462705938-target
+      source: '1782466465623'
+      sourceHandle: 'true'
+      target: '1782462705938'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1782463766652-true-1782466511924-target
+      source: '1782463766652'
+      sourceHandle: 'true'
+      target: '1782466511924'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1782463766652-false-17824674736870-target
+      source: '1782463766652'
+      sourceHandle: 'false'
+      target: '17824674736870'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 17824674736870-source-1782464955885-target
+      source: '17824674736870'
+      sourceHandle: source
+      target: '1782464955885'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: agent
+      id: 1782466511924-source-1782468897350-target
+      source: '1782466511924'
+      sourceHandle: source
+      target: '1782468897350'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: agent
+      id: 1782466511924-source-1782469474332-target
+      source: '1782466511924'
+      sourceHandle: source
+      target: '1782469474332'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1782462090255-true-17824753099640-target
+      source: '1782462090255'
+      sourceHandle: 'true'
+      target: '17824753099640'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: assigner
+      id: 1782466511924-source-1782475198014-target
+      source: '1782466511924'
+      sourceHandle: source
+      target: '1782475198014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1782477875162-source-1782468362896-target
+      source: '1782477875162'
+      sourceHandle: source
+      target: '1782468362896'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1782468897350-source-1782477875162-target
+      source: '1782468897350'
+      sourceHandle: source
+      target: '1782477875162'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1782469474332-source-1782477875162-target
+      source: '1782469474332'
+      sourceHandle: source
+      target: '1782477875162'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1782466465623-b1a6bd5e-651f-4a2b-bf56-cc2963d88636-1782462705938-target
+      source: '1782466465623'
+      sourceHandle: b1a6bd5e-651f-4a2b-bf56-cc2963d88636
+      target: '1782462705938'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 52
+      id: '1782454426792'
+      position:
+        x: -742.048891056293
+        y: 354.7147972515002
+      positionAbsolute:
+        x: -742.048891056293
+        y: 354.7147972515002
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1782455322355.output#}}'
+        selected: false
+        title: 发送模板
+        type: answer
+        variables: []
+      height: 103
+      id: answer
+      position:
+        x: 421.8892645118376
+        y: 245.00193167803366
+      positionAbsolute:
+        x: 421.8892645118376
+        y: 245.00193167803366
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: "<form data-format=\"json\">\r\n<label for=\"start_city\">出发城市:</label>\r\
+          \n<input type=\"text\" name=\"start_city\" required value=\"深圳\" />\r\n\
+          <label for=\"travel_city\">旅游城市:</label>\r\n<input type=\"text\" name=\"\
+          travel_city\" required value=\"雅安\" />\r\n<label for=\"start_date\">出发日期:</label>\r\
+          \n<input type=\"date\" name=\"start_date\" required />\r\n<label for=\"\
+          end_date\">结束日期:</label>\r\n<input type=\"date\" name=\"end_date\" required\
+          \ />\r\n<label for=\"preference\">个人偏好(选填):</label>\r\n<textarea name=\"\
+          preference\"></textarea>\r\n<button type=\"submit\" data-size=\"small\"\
+          \ data-variant=\"primary\">提交行程</button>\r\n</form>"
+        title: 模板转换
+        type: template-transform
+        variables: []
+      height: 52
+      id: '1782455322355'
+      position:
+        x: 103.48168236066783
+        y: 346.6889441237434
+      positionAbsolute:
+        x: 103.48168236066783
+        y: 346.6889441237434
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: e0ebc1ea-9894-48f1-83ed-33ab5b306ebb
+            value: 填写信息
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: contains
+            id: 6af9587d-259f-4420-976a-23f9da3ba0ed
+            value: 修改信息
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 'true'
+          logical_operator: or
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 150
+      id: '1782462090255'
+      position:
+        x: -426.9432921040861
+        y: 224.63478082762026
+      positionAbsolute:
+        x: -426.9432921040861
+        y: 224.63478082762026
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom datetime import date\n\ndef main(arg1):\n    today\
+          \ = date.today()\n    today_str = today.strftime(\"%Y-%m-%d\")\n    try:\n\
+          \        # If arg1 is a JSON string, parse it\n        if isinstance(arg1,\
+          \ str):\n            raw_data = json.loads(arg1)\n        else:\n      \
+          \      raw_data = arg1\n\n        # 清洗字段，去除首尾空格\n        clean_data = {\n\
+          \            \"start_city\": raw_data.get(\"start_city\", \"\").strip(),\n\
+          \            \"travel_city\": raw_data.get(\"travel_city\", \"\").strip(),\n\
+          \            \"start_date\": raw_data.get(\"start_date\", \"\").strip(),\n\
+          \            \"end_date\": raw_data.get(\"end_date\", \"\").strip(),\n \
+          \           \"preference\": raw_data.get(\"preference\", \"\").strip()\n\
+          \        }\n\n        # 1. 校验所有必填项\n        miss_fields = []\n        if\
+          \ not clean_data[\"start_city\"]:\n            miss_fields.append(\"出发城市\"\
+          )\n        if not clean_data[\"travel_city\"]:\n            miss_fields.append(\"\
+          旅游城市\")\n        if not clean_data[\"start_date\"]:\n            miss_fields.append(\"\
+          出发日期\")\n        if not clean_data[\"end_date\"]:\n            miss_fields.append(\"\
+          结束日期\")\n\n        if miss_fields:\n            return {\n             \
+          \   \"is_submit\": False,\n                \"tip\": f\"提交失败：{','.join(miss_fields)}不能为空，请完整填写！\"\
+          ,\n                \"start_city\": clean_data[\"start_city\"],\n       \
+          \         \"travel_city\": clean_data[\"travel_city\"],\n              \
+          \  \"start_date\": clean_data[\"start_date\"],\n                \"end_date\"\
+          : clean_data[\"end_date\"],\n                \"preference\": clean_data[\"\
+          preference\"],\n                \"travel_days\": 0\n            }\n\n  \
+          \      # 字符串转日期对象用于计算对比\n        start_dt = date.fromisoformat(clean_data[\"\
+          start_date\"])\n        end_dt = date.fromisoformat(clean_data[\"end_date\"\
+          ])\n\n        # 2. 校验出发日期不能早于今天\n        if start_dt < today:\n        \
+          \    return {\n                \"is_submit\": False,\n                \"\
+          tip\": f\"提交失败：出发日期不能早于今日 {today_str}！\",\n                \"start_city\"\
+          : clean_data[\"start_city\"],\n                \"travel_city\": clean_data[\"\
+          travel_city\"],\n                \"start_date\": clean_data[\"start_date\"\
+          ],\n                \"end_date\": clean_data[\"end_date\"],\n          \
+          \      \"preference\": clean_data[\"preference\"],\n                \"travel_days\"\
+          : 0\n            }\n\n        # 3. 校验结束日期不能早于出发日期\n        if end_dt < start_dt:\n\
+          \            return {\n                \"is_submit\": False,\n         \
+          \       \"tip\": \"提交失败：结束日期不能早于出发日期！\",\n                \"start_city\"\
+          : clean_data[\"start_city\"],\n                \"travel_city\": clean_data[\"\
+          travel_city\"],\n                \"start_date\": clean_data[\"start_date\"\
+          ],\n                \"end_date\": clean_data[\"end_date\"],\n          \
+          \      \"preference\": clean_data[\"preference\"],\n                \"travel_days\"\
+          : 0\n            }\n\n        # 计算行程总天数：结束日 - 出发日 + 1\n        travel_days\
+          \ = (end_dt - start_dt).days + 1\n\n        # 校验全部通过，返回清洗后数据+行程天数\n    \
+          \    return {\n            \"is_submit\": True,\n            \"tip\": \"\
+          行程信息提交成功，已为你整理出行数据\",\n            \"start_city\": clean_data[\"start_city\"\
+          ],\n            \"travel_city\": clean_data[\"travel_city\"],\n        \
+          \    \"start_date\": clean_data[\"start_date\"],\n            \"end_date\"\
+          : clean_data[\"end_date\"],\n            \"preference\": clean_data[\"preference\"\
+          ],\n            \"travel_days\": travel_days\n        }\n    except Exception\
+          \ as e:\n        return {\n            \"is_submit\": False,\n         \
+          \   \"tip\": f\"提交失败：数据格式错误 - {str(e)}\",\n            \"start_city\": \"\
+          \",\n            \"travel_city\": \"\",\n            \"start_date\": \"\"\
+          ,\n            \"end_date\": \"\",\n            \"preference\": \"\",\n\
+          \            \"travel_days\": 0\n        }"
+        code_language: python3
+        outputs:
+          end_date:
+            children: null
+            type: string
+          is_submit:
+            children: null
+            type: boolean
+          preference:
+            children: null
+            type: string
+          start_city:
+            children: null
+            type: string
+          start_date:
+            children: null
+            type: string
+          tip:
+            children: null
+            type: string
+          travel_city:
+            children: null
+            type: string
+          travel_days:
+            children: null
+            type: number
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1782462705938'
+      position:
+        x: -187.43706901819667
+        y: 603.3353859734178
+      positionAbsolute:
+        x: -187.43706901819667
+        y: 603.3353859734178
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 5a76edc6-ac16-4d84-aebc-deae47c0e673
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1782462705938'
+            - is_submit
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 判断提交成功
+        type: if-else
+      height: 124
+      id: '1782463766652'
+      position:
+        x: 92.67691899678766
+        y: 452.4540512587506
+      positionAbsolute:
+        x: 92.67691899678766
+        y: 452.4540512587506
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1782462705938.tip#}}
+
+          {{#17824674736870.output#}}'
+        selected: false
+        title: 否则再次发送
+        type: answer
+        variables: []
+      height: 121
+      id: '1782464955885'
+      position:
+        x: 452.56660097557744
+        y: 699.4401382912469
+      positionAbsolute:
+        x: 452.56660097557744
+        y: 699.4401382912469
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: d8e7a2fb-1c25-4e09-ba34-7b615c5113f5
+            value: false
+            varType: boolean
+            variable_selector:
+            - conversation
+            - isReportCreated
+          id: 'true'
+          logical_operator: and
+        - case_id: b1a6bd5e-651f-4a2b-bf56-cc2963d88636
+          conditions:
+          - comparison_operator: is
+            id: 5d07b645-0302-4960-a88e-a4ef7b4b7030
+            value: true
+            varType: boolean
+            variable_selector:
+            - conversation
+            - isReportCreated
+          logical_operator: and
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 172
+      id: '1782466465623'
+      position:
+        x: -449.3861855043574
+        y: 462.2252707421343
+      positionAbsolute:
+        x: -449.3861855043574
+        y: 462.2252707421343
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - start_date
+          variable_selector:
+          - conversation
+          - start_date
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - end_date
+          variable_selector:
+          - conversation
+          - end_date
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - start_city
+          variable_selector:
+          - conversation
+          - start_city
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - travel_city
+          variable_selector:
+          - conversation
+          - end_city
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - travel_days
+          variable_selector:
+          - conversation
+          - travel_days
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1782462705938'
+          - preference
+          variable_selector:
+          - conversation
+          - preference
+          write_mode: over-write
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 214
+      id: '1782466511924'
+      position:
+        x: 421.8892645118376
+        y: 428.0120688442573
+      positionAbsolute:
+        x: 421.8892645118376
+        y: 428.0120688442573
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: "<form data-format=\"json\">\r\n<label for=\"start_city\">出发城市:</label>\r\
+          \n<input type=\"text\" name=\"start_city\" required value=\"深圳\" />\r\n\
+          <label for=\"travel_city\">旅游城市:</label>\r\n<input type=\"text\" name=\"\
+          travel_city\" required value=\"雅安\" />\r\n<label for=\"start_date\">出发日期:</label>\r\
+          \n<input type=\"date\" name=\"start_date\" required  />\r\n<label for=\"\
+          end_date\">结束日期:</label>\r\n<input type=\"date\" name=\"end_date\" required\
+          \  />\r\n<label for=\"preference\">个人偏好(选填):</label>\r\n<textarea name=\"\
+          preference\"></textarea>\r\n<button type=\"submit\" data-size=\"small\"\
+          \ data-variant=\"primary\">提交行程</button>\r\n</form>"
+        title: '模板转换 '
+        type: template-transform
+        variables: []
+      height: 52
+      id: '17824674736870'
+      position:
+        x: 128.44717185021221
+        y: 751.9274890567767
+      positionAbsolute:
+        x: 128.44717185021221
+        y: 751.9274890567767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1782462705938.tip#}}
+
+          {{#1782477875162.text#}}'
+        selected: false
+        title: 报表
+        type: answer
+        variables: []
+      height: 121
+      id: '1782468362896'
+      position:
+        x: 1477.4114649787693
+        y: 439.2248011367079
+      positionAbsolute:
+        x: 1477.4114649787693
+        y: 439.2248011367079
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: 你是天气查询专家。能调用工具查询当地天气预报，必须调用工具查询，不得随意编造
+          maximum_iterations:
+            type: constant
+            value: 5
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: 帮忙查询{{#conversation.end_city#}}{{#conversation.start_date#}}到{{#conversation.end_date#}}的天气预报
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 城市搜索：提供全球城市搜索与坐标反查，支持多语言与模糊搜索（和风天气 GeoAPI）。
+              parameters:
+                adm:
+                  auto: 1
+                  value: null
+                lang:
+                  auto: 1
+                  value: null
+                location:
+                  auto: 1
+                  value: null
+                number:
+                  auto: 1
+                  value: null
+                range:
+                  auto: 1
+                  value: null
+              provider_name: ayi1337/qweather/qweather
+              provider_show_name: ayi1337/qweather/qweather
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Text keyword (supports fuzzy search), or longitude,latitude
+                    coordinates, or LocationID, or Adcode (China only). e.g. beijing
+                    or 116.41,39.92
+                  ja_JP: テキストキーワード（あいまい検索対応）、または経度,緯度座標、LocationID、Adcode（中国のみ）。例
+                    - beijing または 116.41,39.92
+                  pt_BR: Palavra-chave de texto (suporta busca aproximada), ou coordenadas
+                    longitude,latitude, LocationID ou Adcode (somente China). ex -
+                    beijing ou 116.41,39.92
+                  zh_Hans: 地区名称（支持模糊搜索）、经度,纬度坐标、LocationID 或 Adcode（仅中国城市），例如 北京/beijing
+                    或 116.41,39.92
+                label:
+                  en_US: Location
+                  ja_JP: 位置
+                  pt_BR: Localização
+                  zh_Hans: 位置
+                llm_description: Required. Location keyword (supports fuzzy search),
+                  or longitude,latitude coordinates, or LocationID, or Adcode (China
+                  only).
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Superior administrative divisions to filter results, e.g.
+                    beijing
+                  ja_JP: 結果をフィルタリングする上位行政区画。例 - beijing
+                  pt_BR: Divisões administrativas superiores para filtrar resultados.
+                    ex - beijing
+                  zh_Hans: 上级行政区划过滤，例如 beijing 或 黑龙江
+                label:
+                  en_US: Adm
+                  ja_JP: 上位行政区画
+                  pt_BR: Divisão Administrativa
+                  zh_Hans: 上级行政区划
+                llm_description: Optional. Superior administrative divisions to filter
+                  results (e.g. beijing).
+                max: null
+                min: null
+                name: adm
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Search within a certain country or region (ISO 3166 code),
+                    e.g. cn
+                  ja_JP: 特定の国または地域内で検索（ISO 3166コード）。例 - cn
+                  pt_BR: Buscar dentro de um determinado país ou região (código ISO
+                    3166). ex - cn
+                  zh_Hans: 搜索范围（ISO 3166 国家/地区代码），例如 cn
+                label:
+                  en_US: Range
+                  ja_JP: 検索範囲
+                  pt_BR: Alcance
+                  zh_Hans: 搜索范围
+                llm_description: Optional. Search within a certain country or region
+                  (ISO 3166 code), e.g. cn.
+                max: null
+                min: null
+                name: range
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Number of results in response (1-20), default 10
+                  ja_JP: レスポンスの結果数（1-20）、デフォルト10
+                  pt_BR: Número de resultados na resposta (1-20), padrão 10
+                  zh_Hans: 返回结果的数量（1-20），默认10
+                label:
+                  en_US: Number
+                  ja_JP: 結果数
+                  pt_BR: Número
+                  zh_Hans: 返回数量
+                llm_description: Optional. Number of results in response (1-20), default
+                  10.
+                max: null
+                min: null
+                name: number
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Response language, e.g. zh, en
+                  ja_JP: レスポンス言語。例 - zh、en
+                  pt_BR: Idioma da resposta. ex - zh, en
+                  zh_Hans: 返回语言，例如 zh、en
+                label:
+                  en_US: Language
+                  ja_JP: 言語
+                  pt_BR: Idioma
+                  zh_Hans: 语言
+                llm_description: Optional. Response language, e.g. zh or en.
+                max: null
+                min: null
+                name: lang
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 城市搜索：提供全球城市搜索与坐标反查，支持多语言与模糊搜索（和风天气 GeoAPI）。
+              tool_label: GeoAPI - 城市搜索
+              tool_name: qweather_geo_city_lookup
+              type: builtin
+            - enabled: false
+              extra:
+                description: 实时天气：获取指定地区的实时天气数据（和风天气-实时天气）。
+              parameters:
+                lang:
+                  auto: 1
+                  value: null
+                location:
+                  auto: 1
+                  value: null
+                unit:
+                  auto: 1
+                  value: null
+              provider_name: ayi1337/qweather/qweather
+              provider_show_name: ayi1337/qweather/qweather
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: LocationID or longitude,latitude coordinates (decimal, up
+                    to 2 decimal places). e.g. 101010100 or 116.41,39.92
+                  ja_JP: LocationIDまたは経度,緯度座標（小数点以下2桁まで）。例： 101010100 または 116.41,39.92
+                  pt_BR: LocationID ou coordenadas longitude,latitude (decimal, até
+                    2 casas decimais). ex： 101010100 ou 116.41,39.92
+                  zh_Hans: LocationID 或以英文逗号分隔的经度,纬度坐标（十进制，最多两位小数），例如 101010100 或
+                    116.41,39.92
+                label:
+                  en_US: Location
+                  ja_JP: 位置
+                  pt_BR: Localização
+                  zh_Hans: 位置
+                llm_description: Required. LocationID or longitude,latitude coordinates
+                  (decimal, up to 2 decimal places).
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Response language, e.g. zh, en
+                  ja_JP: レスポンス言語。例： zh、en
+                  pt_BR: Idioma da resposta. ex： zh, en
+                  zh_Hans: 返回语言，例如 zh、en
+                label:
+                  en_US: Language
+                  ja_JP: 言語
+                  pt_BR: Idioma
+                  zh_Hans: 语言
+                llm_description: Optional. Response language, e.g. zh or en.
+                max: null
+                min: null
+                name: lang
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Unit system. m for metric (default), i for imperial.
+                  ja_JP: 単位系。m（メートル法、デフォルト）、i（ヤードポンド法）
+                  pt_BR: Sistema de unidade. m para métrico (padrão), i para imperial
+                  zh_Hans: 单位制：m（公制，默认），i（英制）。
+                label:
+                  en_US: Unit
+                  ja_JP: 単位
+                  pt_BR: Unidade
+                  zh_Hans: 单位
+                llm_description: Optional. Unit system, m (metric, default) or i (imperial).
+                max: null
+                min: null
+                name: unit
+                options:
+                - icon: ''
+                  label:
+                    en_US: Metric (m)
+                    ja_JP: メートル法（m）
+                    pt_BR: Métrico (m)
+                    zh_Hans: 公制（m）
+                  value: m
+                - icon: ''
+                  label:
+                    en_US: Imperial (i)
+                    ja_JP: ヤードポンド法（i）
+                    pt_BR: Imperial (i)
+                    zh_Hans: 英制（i）
+                  value: i
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              settings: {}
+              tool_description: 实时天气：获取指定地区的实时天气数据（和风天气-实时天气）。
+              tool_label: 天气预报 - 实时天气
+              tool_name: qweather_weather_now
+              type: builtin
+            - enabled: true
+              extra:
+                description: 每日天气预报：提供未来3-30天天气预报数据。
+              parameters:
+                days:
+                  auto: 1
+                  value: null
+                lang:
+                  auto: 1
+                  value: null
+                location:
+                  auto: 1
+                  value: null
+                unit:
+                  auto: 1
+                  value: null
+              provider_name: ayi1337/qweather/qweather
+              provider_show_name: ayi1337/qweather/qweather
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Forecast days (path parameter). One of 3d, 7d, 10d, 15d,
+                    30d.
+                  ja_JP: 予報日数（パスパラメータ）。3d、7d、10d、15d、30dのいずれか
+                  pt_BR: Dias de previsão (parâmetro de caminho). 3d, 7d, 10d, 15d
+                    ou 30d
+                  zh_Hans: 预报天数（路径参数），可选：3d、7d、10d、15d、30d。
+                label:
+                  en_US: Days
+                  ja_JP: 予報日数
+                  pt_BR: Dias
+                  zh_Hans: 预报天数
+                llm_description: Required. Forecast days (path parameter), one of
+                  3d, 7d, 10d, 15d, 30d.
+                max: null
+                min: null
+                name: days
+                options:
+                - icon: ''
+                  label:
+                    en_US: 3 Days (3d)
+                    ja_JP: 3日（3d）
+                    pt_BR: 3 Dias (3d)
+                    zh_Hans: 3天（3d）
+                  value: 3d
+                - icon: ''
+                  label:
+                    en_US: 7 Days (7d)
+                    ja_JP: 7日（7d）
+                    pt_BR: 7 Dias (7d)
+                    zh_Hans: 7天（7d）
+                  value: 7d
+                - icon: ''
+                  label:
+                    en_US: 10 Days (10d)
+                    ja_JP: 10日（10d）
+                    pt_BR: 10 Dias (10d)
+                    zh_Hans: 10天（10d）
+                  value: 10d
+                - icon: ''
+                  label:
+                    en_US: 15 Days (15d)
+                    ja_JP: 15日（15d）
+                    pt_BR: 15 Dias (15d)
+                    zh_Hans: 15天（15d）
+                  value: 15d
+                - icon: ''
+                  label:
+                    en_US: 30 Days (30d)
+                    ja_JP: 30日（30d）
+                    pt_BR: 30 Dias (30d)
+                    zh_Hans: 30天（30d）
+                  value: 30d
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: LocationID or longitude,latitude coordinates (decimal, up
+                    to 2 decimal places). e.g. 101010100 or 116.41,39.92
+                  ja_JP: LocationIDまたは経度,緯度座標（小数点以下2桁まで）。例 - 101010100 または 116.41,39.92
+                  pt_BR: LocationID ou coordenadas longitude,latitude (decimal, até
+                    2 casas decimais). ex - 101010100 ou 116.41,39.92
+                  zh_Hans: LocationID 或以英文逗号分隔的经度,纬度坐标（十进制，最多两位小数），例如 101010100 或
+                    116.41,39.92
+                label:
+                  en_US: Location
+                  ja_JP: 位置
+                  pt_BR: Localização
+                  zh_Hans: 位置
+                llm_description: Required. LocationID or longitude,latitude coordinates
+                  (decimal, up to 2 decimal places).
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Response language, e.g. zh, en
+                  ja_JP: レスポンス言語。例 - zh、en
+                  pt_BR: Idioma da resposta. ex - zh, en
+                  zh_Hans: 返回语言，例如 zh、en
+                label:
+                  en_US: Language
+                  ja_JP: 言語
+                  pt_BR: Idioma
+                  zh_Hans: 语言
+                llm_description: Optional. Response language, e.g. zh or en.
+                max: null
+                min: null
+                name: lang
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Unit system. m for metric (default), i for imperial.
+                  ja_JP: 単位系。m（メートル法、デフォルト）、i（ヤードポンド法）
+                  pt_BR: Sistema de unidade. m para métrico (padrão), i para imperial
+                  zh_Hans: 单位制：m（公制，默认），i（英制）。
+                label:
+                  en_US: Unit
+                  ja_JP: 単位
+                  pt_BR: Unidade
+                  zh_Hans: 单位
+                llm_description: Optional. Unit system, m (metric, default) or i (imperial).
+                max: null
+                min: null
+                name: unit
+                options:
+                - icon: ''
+                  label:
+                    en_US: Metric (m)
+                    ja_JP: メートル法（m）
+                    pt_BR: Métrico (m)
+                    zh_Hans: 公制（m）
+                  value: m
+                - icon: ''
+                  label:
+                    en_US: Imperial (i)
+                    ja_JP: ヤードポンド法（i）
+                    pt_BR: Imperial (i)
+                    zh_Hans: 英制（i）
+                  value: i
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              settings: {}
+              tool_description: 每日天气预报：提供未来3-30天天气预报数据。
+              tool_label: 天气预报 - 每日天气预报
+              tool_name: qweather_weather_daily_forecast
+              type: builtin
+            - enabled: true
+              extra:
+                description: 获取中国和全球城市天气生活指数预报数据（和风天气-天气指数）。
+              parameters:
+                days:
+                  auto: 1
+                  value: null
+                lang:
+                  auto: 1
+                  value: null
+                location:
+                  auto: 1
+                  value: null
+                type:
+                  auto: 1
+                  value: null
+              provider_name: ayi1337/qweather/qweather
+              provider_show_name: ayi1337/qweather/qweather
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Forecast days (path parameter). One of 1d, 3d.
+                  ja_JP: 予報日数（パスパラメータ）。1dまたは3d
+                  pt_BR: Dias de previsão (parâmetro de caminho). 1d ou 3d
+                  zh_Hans: 预报天数（路径参数），可选：1d、3d。
+                label:
+                  en_US: Days
+                  ja_JP: 予報日数
+                  pt_BR: Dias
+                  zh_Hans: 预报天数
+                llm_description: Required. Forecast days (path parameter), one of
+                  1d, 3d.
+                max: null
+                min: null
+                name: days
+                options:
+                - icon: ''
+                  label:
+                    en_US: 1 Day (1d)
+                    ja_JP: 1日（1d）
+                    pt_BR: 1 Dia (1d)
+                    zh_Hans: 1天（1d）
+                  value: 1d
+                - icon: ''
+                  label:
+                    en_US: 3 Days (3d)
+                    ja_JP: 3日（3d）
+                    pt_BR: 3 Dias (3d)
+                    zh_Hans: 3天（3d）
+                  value: 3d
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Weather indices type IDs, comma-separated, e.g. 1,2
+                  ja_JP: 天気指数タイプID、カンマ区切り。例 - 1,2
+                  pt_BR: IDs de tipo de índices meteorológicos, separados por vírgula.
+                    ex - 1,2
+                  zh_Hans: 天气指数类型 ID，多个用英文逗号分隔，例如 1,2
+                label:
+                  en_US: Type
+                  ja_JP: 指数タイプ
+                  pt_BR: Tipo de Índice
+                  zh_Hans: 指数类型
+                llm_description: Required. Weather indices type IDs, comma-separated,
+                  e.g. 1,2.
+                max: null
+                min: null
+                name: type
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: LocationID or longitude,latitude coordinates (decimal, up
+                    to 2 decimal places). e.g. 101010100 or 116.41,39.92
+                  ja_JP: LocationIDまたは経度,緯度座標（小数点以下2桁まで）。例 - 101010100 または 116.41,39.92
+                  pt_BR: LocationID ou coordenadas longitude,latitude (decimal, até
+                    2 casas decimais). ex - 101010100 ou 116.41,39.92
+                  zh_Hans: LocationID 或以英文逗号分隔的经度,纬度坐标（十进制，最多两位小数），例如 101010100 或
+                    116.41,39.92
+                label:
+                  en_US: Location
+                  ja_JP: 位置
+                  pt_BR: Localização
+                  zh_Hans: 位置
+                llm_description: Required. LocationID or longitude,latitude coordinates
+                  (decimal, up to 2 decimal places).
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Response language, e.g. zh, en
+                  ja_JP: レスポンス言語。例 - zh、en
+                  pt_BR: Idioma da resposta. ex - zh, en
+                  zh_Hans: 返回语言，例如 zh、en
+                label:
+                  en_US: Language
+                  ja_JP: 言語
+                  pt_BR: Idioma
+                  zh_Hans: 语言
+                llm_description: Optional. Response language, e.g. zh or en.
+                max: null
+                min: null
+                name: lang
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 获取中国和全球城市天气生活指数预报数据（和风天气-天气指数）。
+              tool_label: 天气指数 - 天气指数预报
+              tool_name: qweather_indices_forecast
+              type: builtin
+            - enabled: true
+              extra:
+                description: 空气质量每日预报（未来3天，按经纬度坐标查询，空气质量API v1）。
+              parameters:
+                lang:
+                  auto: 1
+                  value: null
+                latitude:
+                  auto: 1
+                  value: null
+                localTime:
+                  auto: 1
+                  value: null
+                longitude:
+                  auto: 1
+                  value: null
+              provider_name: ayi1337/qweather/qweather
+              provider_show_name: ayi1337/qweather/qweather
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Latitude in decimal format, up to 2 decimal places. e.g.
+                    39.92
+                  ja_JP: 10進数形式の緯度（小数点以下2桁まで）。例 - 39.92
+                  pt_BR: Latitude em formato decimal, até 2 casas decimais. ex - 39.92
+                  zh_Hans: 所需位置的纬度（十进制，最多支持小数点后两位），例如 39.92
+                label:
+                  en_US: Latitude
+                  ja_JP: 緯度
+                  pt_BR: Latitude
+                  zh_Hans: 纬度
+                llm_description: Required. Latitude in decimal format (up to 2 decimal
+                  places), e.g. 39.92.
+                max: null
+                min: null
+                name: latitude
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Longitude in decimal format, up to 2 decimal places. e.g.
+                    116.41
+                  ja_JP: 10進数形式の経度（小数点以下2桁まで）。例 - 116.41
+                  pt_BR: Longitude em formato decimal, até 2 casas decimais. ex -
+                    116.41
+                  zh_Hans: 所需位置的经度（十进制，最多支持小数点后两位），例如 116.41
+                label:
+                  en_US: Longitude
+                  ja_JP: 経度
+                  pt_BR: Longitude
+                  zh_Hans: 经度
+                llm_description: Required. Longitude in decimal format (up to 2 decimal
+                  places), e.g. 116.41.
+                max: null
+                min: null
+                name: longitude
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Whether to return local time. true for local time, false
+                    for UTC time (default).
+                  ja_JP: 現地時刻を返すかどうか。true（現地時刻）、false（UTC時刻、デフォルト）
+                  pt_BR: Se deve retornar hora local. true para hora local, false
+                    para hora UTC (padrão)
+                  zh_Hans: 是否返回查询地点的本地时间。true 返回本地时间，false 返回UTC时间（默认）。
+                label:
+                  en_US: Local Time
+                  ja_JP: 現地時刻
+                  pt_BR: Hora Local
+                  zh_Hans: 本地时间
+                llm_description: Optional. Whether to return local time (true for
+                  local time, false for UTC time by default).
+                max: null
+                min: null
+                name: localTime
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: boolean
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Response language, e.g. zh, en
+                  ja_JP: レスポンス言語。例 - zh、en
+                  pt_BR: Idioma da resposta. ex - zh, en
+                  zh_Hans: 返回语言，例如 zh、en
+                label:
+                  en_US: Language
+                  ja_JP: 言語
+                  pt_BR: Idioma
+                  zh_Hans: 语言
+                llm_description: Optional. Response language, e.g. zh or en.
+                max: null
+                min: null
+                name: lang
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 空气质量每日预报（未来3天，按经纬度坐标查询，空气质量API v1）。
+              tool_label: 空气质量 - 空气质量每日预报
+              tool_name: qweather_air_quality_daily_forecast
+              type: builtin
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        plugin_unique_identifier: langgenius/agent:0.0.39@ceea6a76b3a495de2df2a55bcea82e903d49b06f4d8e1463c2aa085657f27164
+        selected: false
+        title: 和风天气查询
+        tool_node_version: '2'
+        type: agent
+      height: 196
+      id: '1782468897350'
+      position:
+        x: 896.986777716189
+        y: 323.7954117025549
+      positionAbsolute:
+        x: 896.986777716189
+        y: 323.7954117025549
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: 你是POI搜索专家。必须用高德MCP工具选择合适的酒店和景点美食等信息，不编造捏造。要求评分大于4.0，营业中的，酒店离景点距离不宜过远，符合用户偏好，只负责POI信息筛选查询，不做路线规划
+          maximum_iterations:
+            type: constant
+            value: 7
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '搜索{{#conversation.end_city#}}的景点
+
+              **重要:**
+
+              - 必须使用工具搜索,不要编造信息
+
+              - 用户提供偏好则根据用户偏好搜索景点
+
+              用户偏好：{{#conversation.preference#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 将详细的结构化地址转换为经纬度坐标。支持对地标性名胜景区、建筑物名称解析为经纬度坐标
+              parameters:
+                address:
+                  auto: 1
+                  value: null
+                city:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 待解析的结构化地址信息
+                  ja_JP: 待解析的结构化地址信息
+                  pt_BR: 待解析的结构化地址信息
+                  zh_Hans: 待解析的结构化地址信息
+                label:
+                  en_US: address
+                  ja_JP: address
+                  pt_BR: address
+                  zh_Hans: address
+                llm_description: 待解析的结构化地址信息
+                max: null
+                min: null
+                name: address
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 指定查询的城市
+                  ja_JP: 指定查询的城市
+                  pt_BR: 指定查询的城市
+                  zh_Hans: 指定查询的城市
+                label:
+                  en_US: city
+                  ja_JP: city
+                  pt_BR: city
+                  zh_Hans: city
+                llm_description: 指定查询的城市
+                max: null
+                min: null
+                name: city
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 将详细的结构化地址转换为经纬度坐标。支持对地标性名胜景区、建筑物名称解析为经纬度坐标
+              tool_label: maps_geo
+              tool_name: maps_geo
+              type: mcp
+            - enabled: true
+              extra:
+                description: 周边搜，根据用户传入关键词以及坐标location，搜索出radius半径范围的POI
+              parameters:
+                keywords:
+                  auto: 1
+                  value: null
+                location:
+                  auto: 1
+                  value: null
+                radius:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 搜索关键词
+                  ja_JP: 搜索关键词
+                  pt_BR: 搜索关键词
+                  zh_Hans: 搜索关键词
+                label:
+                  en_US: keywords
+                  ja_JP: keywords
+                  pt_BR: keywords
+                  zh_Hans: keywords
+                llm_description: 搜索关键词
+                max: null
+                min: null
+                name: keywords
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 中心点经度纬度
+                  ja_JP: 中心点经度纬度
+                  pt_BR: 中心点经度纬度
+                  zh_Hans: 中心点经度纬度
+                label:
+                  en_US: location
+                  ja_JP: location
+                  pt_BR: location
+                  zh_Hans: location
+                llm_description: 中心点经度纬度
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 搜索半径
+                  ja_JP: 搜索半径
+                  pt_BR: 搜索半径
+                  zh_Hans: 搜索半径
+                label:
+                  en_US: radius
+                  ja_JP: radius
+                  pt_BR: radius
+                  zh_Hans: radius
+                llm_description: 搜索半径
+                max: null
+                min: null
+                name: radius
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 周边搜，根据用户传入关键词以及坐标location，搜索出radius半径范围的POI
+              tool_label: maps_around_search
+              tool_name: maps_around_search
+              type: mcp
+            - enabled: true
+              extra:
+                description: 查询关键词搜或者周边搜获取到的POI ID的详细信息
+              parameters:
+                id:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 关键词搜或者周边搜获取到的POI ID
+                  ja_JP: 关键词搜或者周边搜获取到的POI ID
+                  pt_BR: 关键词搜或者周边搜获取到的POI ID
+                  zh_Hans: 关键词搜或者周边搜获取到的POI ID
+                label:
+                  en_US: id
+                  ja_JP: id
+                  pt_BR: id
+                  zh_Hans: id
+                llm_description: 关键词搜或者周边搜获取到的POI ID
+                max: null
+                min: null
+                name: id
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 查询关键词搜或者周边搜获取到的POI ID的详细信息
+              tool_label: maps_search_detail
+              tool_name: maps_search_detail
+              type: mcp
+            - enabled: true
+              extra:
+                description: 关键字搜索 API 根据用户输入的关键字进行 POI 搜索，并返回相关的信息
+              parameters:
+                city:
+                  auto: 1
+                  value: null
+                citylimit:
+                  auto: 1
+                  value: null
+                keywords:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 查询关键字
+                  ja_JP: 查询关键字
+                  pt_BR: 查询关键字
+                  zh_Hans: 查询关键字
+                label:
+                  en_US: keywords
+                  ja_JP: keywords
+                  pt_BR: keywords
+                  zh_Hans: keywords
+                llm_description: 查询关键字
+                max: null
+                min: null
+                name: keywords
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 查询城市
+                  ja_JP: 查询城市
+                  pt_BR: 查询城市
+                  zh_Hans: 查询城市
+                label:
+                  en_US: city
+                  ja_JP: city
+                  pt_BR: city
+                  zh_Hans: city
+                llm_description: 查询城市
+                max: null
+                min: null
+                name: city
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 是否限制城市范围内搜索，默认不限制
+                  ja_JP: 是否限制城市范围内搜索，默认不限制
+                  pt_BR: 是否限制城市范围内搜索，默认不限制
+                  zh_Hans: 是否限制城市范围内搜索，默认不限制
+                label:
+                  en_US: citylimit
+                  ja_JP: citylimit
+                  pt_BR: citylimit
+                  zh_Hans: citylimit
+                llm_description: 是否限制城市范围内搜索，默认不限制
+                max: null
+                min: null
+                name: citylimit
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: boolean
+              settings: {}
+              tool_description: 关键字搜索 API 根据用户输入的关键字进行 POI 搜索，并返回相关的信息
+              tool_label: maps_text_search
+              tool_name: maps_text_search
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        plugin_unique_identifier: langgenius/agent:0.0.39@ceea6a76b3a495de2df2a55bcea82e903d49b06f4d8e1463c2aa085657f27164
+        selected: false
+        title: POI查询
+        tool_node_version: '2'
+        type: agent
+      height: 196
+      id: '1782469474332'
+      position:
+        x: 821.514188089701
+        y: 615.7286740941364
+      positionAbsolute:
+        x: 821.514188089701
+        y: 615.7286740941364
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: true
+          variable_selector:
+          - conversation
+          - isReportCreated
+          write_mode: over-write
+        selected: false
+        title: 报表生成
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1782475198014'
+      position:
+        x: 1227.7536012169774
+        y: 340.6341157098596
+      positionAbsolute:
+        x: 1227.7536012169774
+        y: 340.6341157098596
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: false
+          variable_selector:
+          - conversation
+          - isReportCreated
+          write_mode: over-write
+        selected: false
+        title: 报表重置
+        type: assigner
+        version: '2'
+      height: 84
+      id: '17824753099640'
+      position:
+        x: 103.48168236066783
+        y: 119.48421845607992
+      positionAbsolute:
+        x: 103.48168236066783
+        y: 119.48421845607992
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: '你是资深专业旅行规划专家，严谨细致，只输出规整Markdown，禁止多余闲聊、前言、总结废话。
+
+              ## 硬性全局规则
+
+              1. 必须严格遵循指定Markdown固定结构，不能增减章节、打乱顺序、修改标题样式；
+
+              2. 每日行程固定配置：2-3个景点，兼顾景点距离、游览时长、通勤节奏；
+
+              3. 每一天必须包含：当日天气（温度仅纯数字，不带℃）、早/中/晚当地特色三餐、游玩贴士；
+
+              4. 末尾必须完整输出：单人详细预算、出行穿搭、交通、避坑实用建议；
+
+              5. 结合工具查询到的目的地实时天气、酒店、热门景点数据规划行程，贴合用户出行偏好；
+
+              6. 禁止编造不存在景点、虚假价格，行程节奏合理，第一天出发，最后一天返程，不赶行程、不堆砌景点；
+
+              7. 全文仅使用标准Markdown排版，不输出JSON、纯文本、代码块以外内容。
+
+
+              ## 强制固定输出结构（一字不改使用该层级标题）
+
+              ## 🌍 旅行总览
+
+              - 目的地：
+
+              - 出行时间：
+
+              - 旅行天数：
+
+              - 旅行偏好：
+
+
+              ## 📅 Day1 第一天行程
+
+              ### 🌤 当日天气
+
+              天气状况、温度数字
+
+              ### 🍜 三餐推荐
+
+              早餐：
+
+              午餐：
+
+              晚餐：
+
+              ### 📍 游玩安排
+
+              景点1（简短介绍+建议游览时长）
+
+              景点2（简短介绍+建议游览时长）
+
+              ### 💡 当日小贴士
+
+
+              ## 📅 Day2 第二天行程
+
+              （循环以上Day模板，直到全部天数写完）
+
+
+              # 💰 整体预算明细
+
+              - 门票费用：
+
+              - 餐饮费用：
+
+              - 交通费用：
+
+              - 住宿费用：
+
+              - 其他杂费：
+
+              - ✅ 总计：
+
+
+              # 📌 出行总体建议
+
+              1.
+
+              2.
+
+              3.'
+          maximum_iterations:
+            type: constant
+            value: 9
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-pro
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '参考以下信息规划专属行程：
+
+              【用户出行信息】
+
+              出发城市：{{#conversation.start_city#}}}
+
+              目的地：{{#conversation.end_city#}}}
+
+              出行日期：{{{#conversation.start_date#}}}} ~ {{#conversation.travel_days#}}}
+
+              旅行天数：{{#conversation.travel_days#}}}天
+
+              个人出行偏好：{{#conversation.preference#}}}
+
+
+              【工具查询参考资料】
+
+              目的地天气数据：{{#1782468897350.text#}}}
+
+              当地酒店和POI信息：{{#1782469474332.text#}}
+
+
+
+              严格按照上方系统规定的Markdown完整格式生成完整旅行方案，不要简化、不要省略任何必填板块。'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 骑行路径规划用于规划骑行通勤方案，规划时会考虑天桥、单行线、封路等情况。最大支持 500km 的骑行路线规划
+              parameters:
+                destination:
+                  auto: 1
+                  value: null
+                origin:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 出发点经纬度，坐标格式为：经度，纬度
+                  ja_JP: 出发点经纬度，坐标格式为：经度，纬度
+                  pt_BR: 出发点经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 出发点经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: origin
+                  ja_JP: origin
+                  pt_BR: origin
+                  zh_Hans: origin
+                llm_description: 出发点经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: origin
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 目的地经纬度，坐标格式为：经度，纬度
+                  ja_JP: 目的地经纬度，坐标格式为：经度，纬度
+                  pt_BR: 目的地经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 目的地经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: destination
+                  ja_JP: destination
+                  pt_BR: destination
+                  zh_Hans: destination
+                llm_description: 目的地经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: destination
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 骑行路径规划用于规划骑行通勤方案，规划时会考虑天桥、单行线、封路等情况。最大支持 500km 的骑行路线规划
+              tool_label: maps_direction_bicycling
+              tool_name: maps_direction_bicycling
+              type: mcp
+            - enabled: true
+              extra:
+                description: 驾车路径规划 API 可以根据用户起终点经纬度坐标规划以小客车、轿车通勤出行的方案，并且返回通勤方案的数据。
+              parameters:
+                destination:
+                  auto: 1
+                  value: null
+                origin:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 出发点经纬度，坐标格式为：经度，纬度
+                  ja_JP: 出发点经纬度，坐标格式为：经度，纬度
+                  pt_BR: 出发点经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 出发点经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: origin
+                  ja_JP: origin
+                  pt_BR: origin
+                  zh_Hans: origin
+                llm_description: 出发点经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: origin
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 目的地经纬度，坐标格式为：经度，纬度
+                  ja_JP: 目的地经纬度，坐标格式为：经度，纬度
+                  pt_BR: 目的地经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 目的地经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: destination
+                  ja_JP: destination
+                  pt_BR: destination
+                  zh_Hans: destination
+                llm_description: 目的地经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: destination
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 驾车路径规划 API 可以根据用户起终点经纬度坐标规划以小客车、轿车通勤出行的方案，并且返回通勤方案的数据。
+              tool_label: maps_direction_driving
+              tool_name: maps_direction_driving
+              type: mcp
+            - enabled: true
+              extra:
+                description: 根据用户起终点经纬度坐标规划综合各类公共（火车、公交、地铁）交通方式的通勤方案，并且返回通勤方案的数据，跨城场景下必须传起点城市与终点城市
+              parameters:
+                city:
+                  auto: 1
+                  value: null
+                cityd:
+                  auto: 1
+                  value: null
+                destination:
+                  auto: 1
+                  value: null
+                origin:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 出发点经纬度，坐标格式为：经度，纬度
+                  ja_JP: 出发点经纬度，坐标格式为：经度，纬度
+                  pt_BR: 出发点经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 出发点经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: origin
+                  ja_JP: origin
+                  pt_BR: origin
+                  zh_Hans: origin
+                llm_description: 出发点经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: origin
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 目的地经纬度，坐标格式为：经度，纬度
+                  ja_JP: 目的地经纬度，坐标格式为：经度，纬度
+                  pt_BR: 目的地经纬度，坐标格式为：经度，纬度
+                  zh_Hans: 目的地经纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: destination
+                  ja_JP: destination
+                  pt_BR: destination
+                  zh_Hans: destination
+                llm_description: 目的地经纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: destination
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 公共交通规划起点城市
+                  ja_JP: 公共交通规划起点城市
+                  pt_BR: 公共交通规划起点城市
+                  zh_Hans: 公共交通规划起点城市
+                label:
+                  en_US: city
+                  ja_JP: city
+                  pt_BR: city
+                  zh_Hans: city
+                llm_description: 公共交通规划起点城市
+                max: null
+                min: null
+                name: city
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 公共交通规划终点城市
+                  ja_JP: 公共交通规划终点城市
+                  pt_BR: 公共交通规划终点城市
+                  zh_Hans: 公共交通规划终点城市
+                label:
+                  en_US: cityd
+                  ja_JP: cityd
+                  pt_BR: cityd
+                  zh_Hans: cityd
+                llm_description: 公共交通规划终点城市
+                max: null
+                min: null
+                name: cityd
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 根据用户起终点经纬度坐标规划综合各类公共（火车、公交、地铁）交通方式的通勤方案，并且返回通勤方案的数据，跨城场景下必须传起点城市与终点城市
+              tool_label: maps_direction_transit_integrated
+              tool_name: maps_direction_transit_integrated
+              type: mcp
+            - enabled: true
+              extra:
+                description: 根据输入起点终点经纬度坐标规划100km 以内的步行通勤方案，并且返回通勤方案的数据
+              parameters:
+                destination:
+                  auto: 1
+                  value: null
+                origin:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 出发点经度，纬度，坐标格式为：经度，纬度
+                  ja_JP: 出发点经度，纬度，坐标格式为：经度，纬度
+                  pt_BR: 出发点经度，纬度，坐标格式为：经度，纬度
+                  zh_Hans: 出发点经度，纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: origin
+                  ja_JP: origin
+                  pt_BR: origin
+                  zh_Hans: origin
+                llm_description: 出发点经度，纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: origin
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 目的地经度，纬度，坐标格式为：经度，纬度
+                  ja_JP: 目的地经度，纬度，坐标格式为：经度，纬度
+                  pt_BR: 目的地经度，纬度，坐标格式为：经度，纬度
+                  zh_Hans: 目的地经度，纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: destination
+                  ja_JP: destination
+                  pt_BR: destination
+                  zh_Hans: destination
+                llm_description: 目的地经度，纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: destination
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 根据输入起点终点经纬度坐标规划100km 以内的步行通勤方案，并且返回通勤方案的数据
+              tool_label: maps_direction_walking
+              tool_name: maps_direction_walking
+              type: mcp
+            - enabled: true
+              extra:
+                description: 测量两个经纬度坐标之间的距离,支持驾车、步行以及球面距离测量
+              parameters:
+                destination:
+                  auto: 1
+                  value: null
+                origins:
+                  auto: 1
+                  value: null
+                type:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 起点经度，纬度，可以传多个坐标，使用竖线隔离，比如120,30|120,31，坐标格式为：经度，纬度
+                  ja_JP: 起点经度，纬度，可以传多个坐标，使用竖线隔离，比如120,30|120,31，坐标格式为：经度，纬度
+                  pt_BR: 起点经度，纬度，可以传多个坐标，使用竖线隔离，比如120,30|120,31，坐标格式为：经度，纬度
+                  zh_Hans: 起点经度，纬度，可以传多个坐标，使用竖线隔离，比如120,30|120,31，坐标格式为：经度，纬度
+                label:
+                  en_US: origins
+                  ja_JP: origins
+                  pt_BR: origins
+                  zh_Hans: origins
+                llm_description: 起点经度，纬度，可以传多个坐标，使用竖线隔离，比如120,30|120,31，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: origins
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点经度，纬度，坐标格式为：经度，纬度
+                  ja_JP: 终点经度，纬度，坐标格式为：经度，纬度
+                  pt_BR: 终点经度，纬度，坐标格式为：经度，纬度
+                  zh_Hans: 终点经度，纬度，坐标格式为：经度，纬度
+                label:
+                  en_US: destination
+                  ja_JP: destination
+                  pt_BR: destination
+                  zh_Hans: destination
+                llm_description: 终点经度，纬度，坐标格式为：经度，纬度
+                max: null
+                min: null
+                name: destination
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 距离测量类型,1代表驾车距离测量，0代表直线距离测量，3步行距离测量
+                  ja_JP: 距离测量类型,1代表驾车距离测量，0代表直线距离测量，3步行距离测量
+                  pt_BR: 距离测量类型,1代表驾车距离测量，0代表直线距离测量，3步行距离测量
+                  zh_Hans: 距离测量类型,1代表驾车距离测量，0代表直线距离测量，3步行距离测量
+                label:
+                  en_US: type
+                  ja_JP: type
+                  pt_BR: type
+                  zh_Hans: type
+                llm_description: 距离测量类型,1代表驾车距离测量，0代表直线距离测量，3步行距离测量
+                max: null
+                min: null
+                name: type
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 测量两个经纬度坐标之间的距离,支持驾车、步行以及球面距离测量
+              tool_label: maps_distance
+              tool_name: maps_distance
+              type: mcp
+            - enabled: true
+              extra:
+                description: 将一个高德经纬度坐标转换为行政区划地址信息
+              parameters:
+                location:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 经纬度
+                  ja_JP: 经纬度
+                  pt_BR: 经纬度
+                  zh_Hans: 经纬度
+                label:
+                  en_US: location
+                  ja_JP: location
+                  pt_BR: location
+                  zh_Hans: location
+                llm_description: 经纬度
+                max: null
+                min: null
+                name: location
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 将一个高德经纬度坐标转换为行政区划地址信息
+              tool_label: maps_regeocode
+              tool_name: maps_regeocode
+              type: mcp
+            - enabled: true
+              extra:
+                description: ' Schema唤醒客户端-导航页面，用于根据用户输入终点信息，返回一个拼装好的客户端唤醒URI，用户点击该URI即可唤起对应的客户端APP。唤起客户端后，会自动跳转到导航页面。'
+              parameters:
+                lat:
+                  auto: 1
+                  value: null
+                lon:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点经度
+                  ja_JP: 终点经度
+                  pt_BR: 终点经度
+                  zh_Hans: 终点经度
+                label:
+                  en_US: lon
+                  ja_JP: lon
+                  pt_BR: lon
+                  zh_Hans: lon
+                llm_description: 终点经度
+                max: null
+                min: null
+                name: lon
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点纬度
+                  ja_JP: 终点纬度
+                  pt_BR: 终点纬度
+                  zh_Hans: 终点纬度
+                label:
+                  en_US: lat
+                  ja_JP: lat
+                  pt_BR: lat
+                  zh_Hans: lat
+                llm_description: 终点纬度
+                max: null
+                min: null
+                name: lat
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: ' Schema唤醒客户端-导航页面，用于根据用户输入终点信息，返回一个拼装好的客户端唤醒URI，用户点击该URI即可唤起对应的客户端APP。唤起客户端后，会自动跳转到导航页面。'
+              tool_label: maps_schema_navi
+              tool_name: maps_schema_navi
+              type: mcp
+            - enabled: true
+              extra:
+                description: 根据用户输入的起点和终点信息，返回一个拼装好的客户端唤醒URI，直接唤起高德地图进行打车。直接展示生成的链接，不需要总结
+              parameters:
+                dlat:
+                  auto: 1
+                  value: null
+                dlon:
+                  auto: 1
+                  value: null
+                dname:
+                  auto: 1
+                  value: null
+                slat:
+                  auto: 1
+                  value: null
+                slon:
+                  auto: 1
+                  value: null
+                sname:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 起点经度
+                  ja_JP: 起点经度
+                  pt_BR: 起点经度
+                  zh_Hans: 起点经度
+                label:
+                  en_US: slon
+                  ja_JP: slon
+                  pt_BR: slon
+                  zh_Hans: slon
+                llm_description: 起点经度
+                max: null
+                min: null
+                name: slon
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 起点纬度
+                  ja_JP: 起点纬度
+                  pt_BR: 起点纬度
+                  zh_Hans: 起点纬度
+                label:
+                  en_US: slat
+                  ja_JP: slat
+                  pt_BR: slat
+                  zh_Hans: slat
+                llm_description: 起点纬度
+                max: null
+                min: null
+                name: slat
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 起点名称
+                  ja_JP: 起点名称
+                  pt_BR: 起点名称
+                  zh_Hans: 起点名称
+                label:
+                  en_US: sname
+                  ja_JP: sname
+                  pt_BR: sname
+                  zh_Hans: sname
+                llm_description: 起点名称
+                max: null
+                min: null
+                name: sname
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点经度
+                  ja_JP: 终点经度
+                  pt_BR: 终点经度
+                  zh_Hans: 终点经度
+                label:
+                  en_US: dlon
+                  ja_JP: dlon
+                  pt_BR: dlon
+                  zh_Hans: dlon
+                llm_description: 终点经度
+                max: null
+                min: null
+                name: dlon
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点纬度
+                  ja_JP: 终点纬度
+                  pt_BR: 终点纬度
+                  zh_Hans: 终点纬度
+                label:
+                  en_US: dlat
+                  ja_JP: dlat
+                  pt_BR: dlat
+                  zh_Hans: dlat
+                llm_description: 终点纬度
+                max: null
+                min: null
+                name: dlat
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 终点名称
+                  ja_JP: 终点名称
+                  pt_BR: 终点名称
+                  zh_Hans: 终点名称
+                label:
+                  en_US: dname
+                  ja_JP: dname
+                  pt_BR: dname
+                  zh_Hans: dname
+                llm_description: 终点名称
+                max: null
+                min: null
+                name: dname
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 根据用户输入的起点和终点信息，返回一个拼装好的客户端唤醒URI，直接唤起高德地图进行打车。直接展示生成的链接，不需要总结
+              tool_label: maps_schema_take_taxi
+              tool_name: maps_schema_take_taxi
+              type: mcp
+            - enabled: true
+              extra:
+                description: 将详细的结构化地址转换为经纬度坐标。支持对地标性名胜景区、建筑物名称解析为经纬度坐标
+              parameters:
+                address:
+                  auto: 1
+                  value: null
+                city:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 待解析的结构化地址信息
+                  ja_JP: 待解析的结构化地址信息
+                  pt_BR: 待解析的结构化地址信息
+                  zh_Hans: 待解析的结构化地址信息
+                label:
+                  en_US: address
+                  ja_JP: address
+                  pt_BR: address
+                  zh_Hans: address
+                llm_description: 待解析的结构化地址信息
+                max: null
+                min: null
+                name: address
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 指定查询的城市
+                  ja_JP: 指定查询的城市
+                  pt_BR: 指定查询的城市
+                  zh_Hans: 指定查询的城市
+                label:
+                  en_US: city
+                  ja_JP: city
+                  pt_BR: city
+                  zh_Hans: city
+                llm_description: 指定查询的城市
+                max: null
+                min: null
+                name: city
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 将详细的结构化地址转换为经纬度坐标。支持对地标性名胜景区、建筑物名称解析为经纬度坐标
+              tool_label: maps_geo
+              tool_name: maps_geo
+              type: mcp
+            - enabled: true
+              extra:
+                description: IP 定位根据用户输入的 IP 地址，定位 IP 的所在位置
+              parameters:
+                ip:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: IP地址
+                  ja_JP: IP地址
+                  pt_BR: IP地址
+                  zh_Hans: IP地址
+                label:
+                  en_US: ip
+                  ja_JP: ip
+                  pt_BR: ip
+                  zh_Hans: ip
+                llm_description: IP地址
+                max: null
+                min: null
+                name: ip
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: IP 定位根据用户输入的 IP 地址，定位 IP 的所在位置
+              tool_label: maps_ip_location
+              tool_name: maps_ip_location
+              type: mcp
+            - enabled: true
+              extra:
+                description: 用于行程规划结果在高德地图展示。将行程规划位置点按照行程顺序填入lineList，返回结果为高德地图打开的URI链接，该结果不需总结，直接返回！
+              parameters:
+                lineList:
+                  auto: 1
+                  value: null
+                orgName:
+                  auto: 1
+                  value: null
+              provider_name: amap
+              provider_show_name: amap
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 行程规划地图小程序名称
+                  ja_JP: 行程规划地图小程序名称
+                  pt_BR: 行程规划地图小程序名称
+                  zh_Hans: 行程规划地图小程序名称
+                label:
+                  en_US: orgName
+                  ja_JP: orgName
+                  pt_BR: orgName
+                  zh_Hans: orgName
+                llm_description: 行程规划地图小程序名称
+                max: null
+                min: null
+                name: orgName
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: 行程列表
+                  ja_JP: 行程列表
+                  pt_BR: 行程列表
+                  zh_Hans: 行程列表
+                input_schema:
+                  description: 行程列表
+                  items:
+                    properties:
+                      pointInfoList:
+                        description: 行程目标位置点描述
+                        items:
+                          properties:
+                            lat:
+                              description: 行程目标位置点纬度
+                              type: number
+                            lon:
+                              description: 行程目标位置点经度
+                              type: number
+                            name:
+                              description: 行程目标位置点名称
+                              type: string
+                            poiId:
+                              description: 行程目标位置点POIID
+                              type: string
+                          required:
+                          - name
+                          - lon
+                          - lat
+                          - poiId
+                          type: object
+                        type: array
+                      title:
+                        description: 行程名称描述（按行程顺序）
+                        type: string
+                    required:
+                    - title
+                    - pointInfoList
+                    type: object
+                  type: array
+                label:
+                  en_US: lineList
+                  ja_JP: lineList
+                  pt_BR: lineList
+                  zh_Hans: lineList
+                llm_description: 行程列表
+                max: null
+                min: null
+                name: lineList
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: array
+              settings: {}
+              tool_description: 用于行程规划结果在高德地图展示。将行程规划位置点按照行程顺序填入lineList，返回结果为高德地图打开的URI链接，该结果不需总结，直接返回！
+              tool_label: maps_schema_personal_map
+              tool_name: maps_schema_personal_map
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        plugin_unique_identifier: langgenius/agent:0.0.39@ceea6a76b3a495de2df2a55bcea82e903d49b06f4d8e1463c2aa085657f27164
+        selected: false
+        title: 路径规划Agent
+        tool_node_version: '2'
+        type: agent
+      height: 218
+      id: '1782477875162'
+      position:
+        x: 1227.7536012169774
+        y: 579.0046906922873
+      positionAbsolute:
+        x: 1227.7536012169774
+        y: 579.0046906922873
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 531.4329532697893
+      y: 79.37710008400688
+      zoom: 0.4204482000271649
+  rag_pipeline_variables: []
